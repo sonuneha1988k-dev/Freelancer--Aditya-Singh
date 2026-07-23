@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelancer- Aditya</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column; /* stack items vertically */
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #111;
+      padding: 20px;
+    }
+
+    .intro-box {
+      width: 500px;
+      background-color: #222;
+      border-radius: 16px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: #eee;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      margin-bottom: 30px; /* space before reviews */
+    }
+
+    .intro-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.8);
+    }
+
+    .poster {
+      width: 100%;
+      max-height: 250px;
+      height: auto;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      object-fit: contain;
+      display: block;
+    }
+
+    a {
+      color: #4da3ff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #4da3ff, #1e90ff);
+      color: #fff;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      margin-top: 15px;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(135deg, #1e90ff, #4da3ff);
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .hire-form {
+      display: none;
+      margin-top: 20px;
+      width: 100%;
+    }
+
+    .hire-form input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: none;
+    }
+
+    .hire-form button {
+      margin-top: 10px;
+    }
+
+    .reviews {
+      width: 500px;
+      background-color: #222;
+      border-radius: 12px;
+      padding: 20px;
+      color: #ddd;
+      font-family: Arial, sans-serif;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    .reviews strong {
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+  <div class="intro-box">
+    <h2>Aditya Singh</h2>
+    <img src="{{ url_for('static', filename='poster.png') }}" alt="poster" class="poster">
+    <p>Full-stack Web Developer with more than 11 months of experience</p>
+    <p>You can visit his <a href="https://sonuneha1988k-dev.github.io/Aditya-Singh-Coder-Portfolio/" target="_blank">portfolio website</a></p>
+    <p>100$ for a Full Stack site</p>
+    <p>50$ for a front-end site</p>
+    <button class="btn" onclick="showForm()">Hire-Now</button>
+
+    <div class="hire-form" id="hireForm">
+      <form action="/send" method="post">
+        <input type="text" placeholder="Your Name" name="user_name">
+        <input type="text" placeholder="Package (Full Stack / Front-end)" name="package">
+        <input placeholder="Description/ Tell us about your site that you want us to build" type="text" name="description">
+        <input placeholder="Features/ What we should add more in your site" type="text" name="features">
+        <input type="email" placeholder="Your Email ID" name="email-id">
+        <button class="btn" type="submit">Submit</button>
+      </form>
+      <p>{{response}}</p>
+    </div>
+    <p style="color: white;">{{response}}</p>
+  </div>
+
+  <div class="reviews">
+    <h3 style="color: #4da3ff;">Client Reviews</h3>
+
+    <p><strong>⭐️⭐️⭐️⭐️⭐️ Rohan Sharma</strong><br>
+       "Aditya delivered my e-commerce site quickly and with great design. Customers loved the new look!"
+    </p>
+
+    <p><strong>⭐️⭐️⭐️ Priya Mehta</strong><br>
+       "The front-end was neat and responsive, though I wished for faster communication. Still, good work overall."
+    </p>
+
+    <p><strong>⭐️⭐️⭐️⭐️⭐️ Arjun Verma</strong><br>
+       "Professional, punctual, and creative. My portfolio site turned out better than I imagined."
+    </p>
+
+    <p><strong>⭐️⭐️ Ananya Gupta</strong><br>
+       "The site worked fine, but I expected more advanced features. Delivery was on time though."
+    </p>
+  </div>
+
+  <script>
+    function showForm() {
+      document.getElementById("hireForm").style.display = "block";
+    }
+  </script>
+</body>
+</html>
